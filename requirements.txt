@@ -1,0 +1,9 @@
+pypdf>=5,<7
+openai>=2,<3
+pinecone>=7,<8
+python-dotenv>=1,<2
+streamlit>=1.40,<2
+langchain-core==1.9.5
+langchain-text-splitters==1.2.0
+langchain-openai==1.8.11
+langchain-pinecone==0.3.0
