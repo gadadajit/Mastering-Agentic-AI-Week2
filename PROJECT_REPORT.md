@@ -47,7 +47,7 @@ The answer-generation prompt instructs the model to answer only from the retriev
 4. **Backfilled Apple for keyword search.** The Apple PDF was indexed locally as 8 BM25 chunks. This addressed the empty-local-index error without regenerating embeddings or changing Pinecone.
 5. **Compared retrieval modes and added more datasets.** Microsoft and NVIDIA FY2025 Q4 releases were added using the same chunking and embedding pipeline. The Apple comparison also revealed a metadata mismatch: dense search with the newer Apple filters returned no chunks because the existing Pinecone vectors lacked those fields, while hybrid search could retrieve the locally indexed BM25 chunks.
 6. **Refined the Streamlit dashboard.** The interface gained a lighter color palette, clearer search-mode choices, report-oriented visual cues, suggested questions, metadata controls, and source cards.
-7. **Validated the latest workflow.** The full test suite passed 19 tests, the Streamlit health endpoint returned `ok`, and an end-to-end hybrid query returned Apple's iPhone net sales ($49,025 million) with a source citation.
+7. **Validated the latest workflow.** The full test suite passed 21 tests, the Streamlit health endpoint returned `ok`, and an end-to-end hybrid query returned Apple's iPhone net sales ($49,025 million) with a source citation.
 
 ## Learnings and observations
 
@@ -67,3 +67,5 @@ The project is a useful prototype for question answering over a small set of fin
 For a fair search-quality and latency comparison, run the same questions in all three modes with identical filter settings and top-k, confirm both indexes have matching data and metadata, and record retrieval separately from answer-generation time. The current evaluation uses no filters because older Apple Pinecone vectors lack newer company metadata. Use repeated runs and compare medians rather than relying on a single response.
 
 The current 15-question retrieval evaluation and its annotated results are in [EVALUATION_REPORT.md](./EVALUATION_REPORT.md). Run it again with `.venv/bin/python evaluate_retrieval.py`; it reports retrieval scores and latency without generating 45 LLM answers.
+
+A separate 15-answer Hybrid spot-check is documented in [FAITHFULNESS_REPORT.md](./FAITHFULNESS_REPORT.md). All 15 answers in that sample were manually judged factually supported by at least one retrieved passage; this is a small sample, not a general guarantee.

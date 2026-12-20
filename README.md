@@ -87,6 +87,14 @@ Run the 15-question evaluation across BM25, semantic, and hybrid retrieval:
 
 The evaluator uses manually annotated answer-bearing source/page/chunk references and reports Hit@5, Precision@5, Recall@5, MRR@5, median retrieval latency, and misses with their top results. It does not generate answers or use an LLM judge. Metadata filters are omitted so all modes face the same unfiltered corpus; this also makes cross-company ranking noise visible. Dense and hybrid runs use OpenRouter embeddings and Pinecone and may incur usage charges. The generated snapshot is saved as `EVALUATION_REPORT.md`.
 
+To capture generated answers for a manual faithfulness review:
+
+```sh
+.venv/bin/python evaluate_faithfulness.py
+```
+
+This runs the same 15 questions through Hybrid retrieval and the configured answer model, then writes `FAITHFULNESS_CAPTURE.md` with answers, citations, and retrieved chunk references. Review factual claims against those passages; valid citation numbers alone do not prove faithfulness. This run makes embedding, Pinecone, and chat-model calls and may incur usage charges. The manually reviewed snapshot is saved separately as `FAITHFULNESS_REPORT.md`.
+
 ## Chat UI
 
 Start the Streamlit chatbot from the project directory:
